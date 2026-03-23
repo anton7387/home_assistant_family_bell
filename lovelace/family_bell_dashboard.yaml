@@ -1,0 +1,61 @@
+# Example Lovelace view — entity_ids follow device "Family Bell" + entity name slugs, e.g.:
+# sensor.family_bell_next_ring, switch.family_bell_all_bells, select.family_bell_household_mode
+# Confirm under Settings → Devices & services → Family Bell.
+
+title: Family Bell
+path: family-bell
+icon: mdi:bell-ring
+type: sections
+sections:
+  - type: grid
+    title: Today
+    cards:
+      - type: entities
+        title: At a glance
+        entities:
+          - entity: sensor.family_bell_next_ring
+          - entity: sensor.family_bell_last_event
+          - entity: binary_sensor.family_bell_bells_paused
+
+  - type: grid
+    title: Quick actions
+    cards:
+      - type: horizontal-stack
+        cards:
+          - type: button
+            name: Skip next
+            icon: mdi:skip-next
+            tap_action:
+              action: call-service
+              service: family_bell.skip_next
+              service_data: {}
+          - type: button
+            name: Test speakers
+            icon: mdi:play
+            tap_action:
+              action: call-service
+              service: family_bell.test_announcement
+              service_data:
+                message: "Family Bell test from the dashboard."
+
+  - type: grid
+    title: Modes (good candidates for HomeKit Bridge)
+    cards:
+      - type: entities
+        title: Household
+        entities:
+          - entity: switch.family_bell_all_bells
+          - entity: switch.family_bell_vacation_mode
+          - entity: switch.family_bell_quiet_hours
+          - entity: switch.family_bell_school_day
+          - entity: select.family_bell_household_mode
+
+  - type: grid
+    title: Bell library
+    cards:
+      - type: markdown
+        content: >
+          **Add bells** with **Developer Tools → Services** (`family_bell.create_bell`).
+          Each bell appears as its own switch (enable/disable). **Group switches** match
+          the `groups` list on each bell (e.g. School Morning). After create/update/delete,
+          the integration reloads briefly to register entities.

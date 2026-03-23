@@ -1,0 +1,80 @@
+# Phase 5 — Example `family_bell` service calls (YAML or UI scripts)
+#
+# Replace media_player.kitchen, tts.home_assistant_cloud, and bell_ids after you create bells.
+# Create bells once via Developer Tools → Services → family_bell.create_bell, or duplicate blocks below.
+
+# --- School morning (weekdays 7:00, group "school_morning") ---
+# service: family_bell.create_bell
+# data:
+#   title: "School — leave in 15 minutes"
+#   message: "Good morning. School leaves in fifteen minutes."
+#   target_entity_id: media_player.kitchen
+#   groups:
+#     - school_morning
+#   schedule:
+#     schedule_type: weekdays
+#     time: "06:45:00"
+#   conditions:
+#     - type: not_vacation
+#     - type: school_day
+#     - type: home_occupied
+#       params: {}
+#   pre_chime_enabled: true
+#   quiet_hours_behavior: reduce_volume
+
+# --- Homework (weekdays 16:00) ---
+# service: family_bell.create_bell
+# data:
+#   title: "Homework time"
+#   message: "Homework time. Please start your homework."
+#   target_entity_id: media_player.kitchen
+#   groups:
+#     - homework
+#   category: homework
+#   schedule:
+#     schedule_type: weekdays
+#     time: "16:00:00"
+#   conditions:
+#     - type: not_quiet_hours
+#     - type: not_vacation
+
+# --- Bedtime (daily 20:30) ---
+# service: family_bell.create_bell
+# data:
+#   title: "Bedtime wind-down"
+#   message: "Bedtime in thirty minutes. Start wrapping up screens."
+#   target_entity_id: media_player.kids_room
+#   groups:
+#     - bedtime
+#   schedule:
+#     schedule_type: recurring
+#     time: "20:30:00"
+#   quiet_hours_behavior: allow_high_priority
+#   priority: normal
+
+# --- Trash night (custom: Sun 19:00) ---
+# service: family_bell.create_bell
+# data:
+#   title: "Trash to curb"
+#   message: "Trash night — please take the bins to the curb."
+#   target_entity_id: media_player.kitchen
+#   groups:
+#     - chores
+#   schedule:
+#     schedule_type: custom
+#     time: "19:00:00"
+#     days_of_week: [6]
+
+# --- Pause until tomorrow morning (automation idea) ---
+# alias: Family Bell — pause until 07:00
+# trigger: []
+# action:
+#   - service: family_bell.pause_all
+#     data:
+#       until: "2026-03-23T07:00:00+00:00"
+
+# --- Siri / HomeKit via HA: expose these entity types ---
+# - switch.family_bell_* (master, vacation, quiet, school day, group names, per-bell)
+# - button.family_bell_skip_next, button.family_bell_test_announcement
+# - select.family_bell_household_mode
+# Hide diagnostics (sensors) from HomeKit if you want a calmer Apple Home.

@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Family Bell",
+        "description": "Spoken reminders on your Home Assistant media players, with controls you can expose to Apple Home via HomeKit Bridge."
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+# Family Bell services (Developer tools → Services)
+
+trigger_now:
+  name: Trigger now
+  description: Fire one or all bells immediately (respects conditions unless you use a dedicated test flow).
+  fields:
+    config_entry_id:
+      name: Config entry
+      description: Optional. Use when multiple Family Bell integrations are configured.
+      example: 01JABCDEF1234567890
+      selector:
+        text:
+    bell_id:
+      name: Bell ID
+      description: Fire this bell only. Omit to fire every bell once.
+      selector:
+        text:
+
+skip_next:
+  name: Skip next
+  description: Mark the next occurrence as skipped for one bell or all bells.
+  fields:
+    config_entry_id:
+      name: Config entry
+      selector:
+        text:
+    bell_id:
+      name: Bell ID
+      selector:
+        text:
+
+snooze:
+  name: Snooze
+  description: Delay the next firing of a bell.
+  fields:
+    config_entry_id:
+      name: Config entry
+      selector:
+        text:
+    bell_id:
+      name: Bell ID
+      required: true
+      selector:
+        text:
+    minutes:
+      name: Minutes
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 240
+
+pause_bell:
+  name: Pause bell
+  description: Pause a single bell until a UTC ISO timestamp or clear with null.
+  fields:
+    config_entry_id:
+      name: Config entry
+      selector:
+        text:
+    bell_id:
+      name: Bell ID
+      required: true
+      selector:
+        text:
+    until:
+      name: Until (ISO UTC)
+      description: Example 2026-03-23T12:00:00+00:00. Empty clears pause.
+      selector:
+        text:
+
+pause_all:
+  name: Pause all
+  description: Pause every bell until a UTC ISO timestamp.
+  fields:
+    config_entry_id:
+      name: Config entry
+      selector:
+        text:
+    until:
+      name: Until (ISO UTC)
+      selector:
+        text:
+
+resume_all:
+  name: Resume all
+  description: Clear global pause, per-bell pause, and snooze.
+  fields:
+    config_entry_id:
+      name: Config entry
+      selector:
+        text:
+
+create_bell:
+  name: Create bell
+  description: Add a bell. Reloads the integration to register new entities.
+  fields:
+    config_entry_id:
+      name: Config entry
+      selector:
+        text:
+    title:
+      name: Title
+      required: true
+      selector:
+        text:
+    message:
+      name: Message
+      description: Supports Home Assistant templates.
+      required: true
+      selector:
+        text:
+    target_entity_id:
+      name: Media player
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    schedule:
+      name: Schedule
+      description: Dictionary with schedule_type, time, days_of_week, once_date, etc.
+      required: true
+      selector:
+        object:
+    enabled:
+      name: Enabled
+      selector:
+        boolean:
+    groups:
+      name: Groups
+      description: List of group names for group switches and HomeKit scenes.
+      selector:
+        object:
+    pre_chime_enabled:
+      name: Pre-chime
+      selector:
+        boolean:
+    volume:
+      name: Volume
+      selector:
+        number:
+          min: 0
+          max: 1
+          step: 0.05
+
+update_bell:
+  name: Update bell
+  description: Partial update of an existing bell by bell_id.
+  fields:
+    config_entry_id:
+      name: Config entry
+      selector:
+        text:
+    bell_id:
+      name: Bell ID
+      required: true
+      selector:
+        text:
+
+delete_bell:
+  name: Delete bell
+  fields:
+    config_entry_id:
+      name: Config entry
+      selector:
+        text:
+    bell_id:
+      name: Bell ID
+      required: true
+      selector:
+        text:
+
+test_announcement:
+  name: Test announcement
+  description: Speak a one-off message without creating a bell.
+  fields:
+    config_entry_id:
+      name: Config entry
+      selector:
+        text:
+    message:
+      name: Message
+      selector:
+        text:
+    target:
+      name: Media player
+      selector:
+        entity:
+          domain: media_player
+    volume:
+      name: Volume
+      selector:
+        number:
+          min: 0
+          max: 1
+          step: 0.05
